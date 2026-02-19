@@ -1,0 +1,21 @@
+# TinyML için Dinamik Tensör Kütüphanesi (C)
+
+Bu proje, RAM kapasitesi kısıtlı mikrodenetleyiciler (ESP32, Arduino vb.) üzerinde yapay zeka ve makine öğrenmesi modellerini (TinyML) çalıştırabilmek amacıyla geliştirilmiş, bellek optimizasyonuna odaklanan dinamik bir Tensör yapısıdır.
+
+## Proje Hakkında
+Standart 32-bit (float) dizileri, gömülü sistemlerin belleğini çok hızlı doldurmaktadır. Bu sorunu çözmek için C dilinde `struct` ve `union` yapıları kullanılarak bellek açısından verimli bir tensör mimarisi tasarlanmıştır.
+
+## Özellikler
+* **Union Tabanlı Veri Yönetimi:** `TensorData` union yapısı sayesinde, tensör verisi 32-bit Float, 16-bit Float veya 8-bit Integer olsa dahi hafızada yalnızca aktif olan veri tipinin boyutu kadar yer kaplar.
+* **Asimetrik Quantization (Nicemleme):** 32-bit Float ağırlıklar, ölçek (scale) ve sıfır noktası (zero point) hesaplanarak %75 bellek tasarrufu sağlayacak şekilde 8-bit Integer (INT8) formatına dönüştürülür.
+* **De-quantization:** Test ve doğrulama amacıyla INT8 verilerini tekrar Float32 formatına dönüştürme işlevi mevcuttur.
+
+## Kullanılan Teknolojiler
+* **Dil:** C (C99 standardı)
+* **Geliştirme Ortamı:** Dev-C++ IDE / GCC Compiler
+* **Yöntem:** Asimetrik Nicemleme, Explicit Type Casting
+
+## Kurulum ve Çalıştırma
+1. Bu depoyu bilgisayarınıza klonlayın:
+   ```bash
+   git clone [https://github.com/MuratTunaAksu/Final Odev-1.git](https://github.com/KULLANICI_ADIN/REPO_ADIN.git)
